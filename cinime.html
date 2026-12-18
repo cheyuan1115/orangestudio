@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>支援 · 橘子輸入法</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #16181d;
+      color: #e9ecf1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      width: 100%;
+      padding: 36px 24px 24px;
+      text-align: center;
+      border-bottom: 1px solid rgba(232,114,76,0.2);
+    }
+    .logo { font-size: 40px; margin-bottom: 8px; }
+    h1 { font-size: 24px; font-weight: 800; color: #E8724C; letter-spacing: 1px; margin-bottom: 4px; }
+    .sub { font-size: 14px; color: #aeb6c2; margin-top: 6px; }
+    .back { display: inline-block; margin-top: 12px; font-size: 13px; color: #E8724C; text-decoration: none; }
+    main { width: 100%; max-width: 680px; padding: 40px 24px 60px; }
+    .block {
+      background: #1d2026;
+      border: 1px solid rgba(232,114,76,0.2);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 15px; font-weight: 700; color: #E8724C; margin: 20px 0 8px; }
+    h2:first-of-type { margin-top: 0; }
+    p, li { font-size: 14px; color: #aeb6c2; line-height: 1.8; }
+    ul { padding-left: 20px; }
+    a { color: #E8724C; }
+    strong { color: #e9ecf1; }
+    footer { width: 100%; text-align: center; padding: 24px; font-size: 12px; color: #6b7480; border-top: 1px solid rgba(232,114,76,0.1); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">字</div>
+    <h1>橘子輸入法 · CinIME</h1>
+    <div class="sub">技術支援與常見問題 · Support</div>
+    <a class="back" href="index.html">← Orange Studio</a>
+  </header>
+
+  <main>
+    <div class="block">
+      <h2>聯絡我們 · Contact</h2>
+      <p>有任何問題或建議，歡迎直接來信：<br />
+        <a href="mailto:cheyuan1115@gmail.com">cheyuan1115@gmail.com</a></p>
+      <p>For any question or bug report, email us at the address above. We reply in Chinese or English.</p>
+
+      <h2>這是什麼</h2>
+      <p>iOS 不把實體鍵盤的按鍵事件交給第三方輸入法，所以系統級的字根輸入法配不上外接鍵盤 ——
+        裝了也打不出字。橘子輸入法改走另一條路：它是 Safari 的延伸功能，在網頁的輸入框裡自己接字根、
+        自己組字，選定之後才把字送進去。</p>
+
+      <h2>安裝之後怎麼開始</h2>
+      <ul>
+        <li>「設定 → App → Safari → 延伸功能」打開「橘子輸入法」，並把網站權限設成「允許」。
+          （舊版 iOS 叫「擴充功能」。）</li>
+        <li>在 Safari 開任一個有輸入框的網頁，點網址列旁的橘色圖示，選內建的「正體倉頡」或「行列 30」，
+          或用「匯入自己的字根檔」載入 .cin 或 Rime 的 .dict.yaml。</li>
+        <li>游標進到輸入框時，畫面角落會出現「英 / 字」，點它切換。</li>
+      </ul>
+
+      <h2>常見問題</h2>
+
+      <p><strong>打字根卻跑出注音或拼音？</strong><br />
+        鍵盤要留在 English (ABC)。切到系統的中文輸入法時，實體按鍵會先被系統接走，
+        延伸功能收不到字根。用 Ctrl+Space 可以切換鍵盤。</p>
+
+      <p><strong>在哪些地方可以用？</strong><br />
+        只在 Safari 的網頁輸入框裡。網址列、其他 app，以及 Google 文件、Figma 這類自己用 canvas
+        畫游標的編輯器都不適用。</p>
+
+      <p><strong>可以用自己的字根表嗎？</strong><br />
+        可以。支援 .cin（<code>%chardef</code> 格式）、Rime 的 .dict.yaml，以及「字根<span>&#9;</span>候選字」的純文字表。
+        字根表只存在你的裝置上，不會上傳。</p>
+
+      <p><strong>試用與購買</strong><br />
+        首次訂閱有 3 天免費試用，試用期內取消不收費。也可以選擇一次付清的永久解鎖。
+        訂閱的取消在「設定 → Apple 帳號 → 訂閱項目」。</p>
+
+      <p><strong>換裝置之後要重買嗎？</strong><br />
+        不用。用同一個 Apple 帳號登入，在 app 裡點「還原購買項目」即可。</p>
+
+      <h2>內建字根表的授權</h2>
+      <ul>
+        <li>正體倉頡 —— 資料來自全字庫（cns11643.gov.tw），政府資料開放授權條款。</li>
+        <li>行列 30 —— 由發明人廖明德／行列科技公開免費釋出，使用無需另行授權或支付權利金。</li>
+      </ul>
+
+      <h2>條款與政策</h2>
+      <p><a href="cinime-privacy.html">隱私權政策 · Privacy Policy</a><br />
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">使用條款 · Terms of Use (EULA)</a></p>
+    </div>
+  </main>
+
+  <footer>Orange Studio · 橘子輸入法 CinIME</footer>
+
+</body>
+</html>
