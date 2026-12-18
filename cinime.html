@@ -1,111 +1,388 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>支援 · 橘子輸入法</title>
+  <title>橘子輸入法 · iPad / iPhone 外接實體鍵盤字根輸入法完整教學</title>
+  <meta name="description" content="iPad / iPhone 接上外接實體鍵盤（藍牙、USB-C、原廠巧控鍵盤）也能用回最習慣的字根輸入法！支援匯入自訂 .cin 與 Rime .dict.yaml，內建正體倉頡、行列 30，含 Safari 延伸功能與分割畫面打字區完整教學。" />
+  <meta property="og:title" content="橘子輸入法 · 外接實體鍵盤專用的字根輸入法" />
+  <meta property="og:description" content="在 Safari 網頁直接打字根，搭配 iPad 分割畫面「打字區」連 LINE 與備忘錄都能按 Enter 一鍵複製貼上。支援自訂 .cin / Rime 字根表，100% 離線不收集資料。" />
+  <meta property="og:image" content="https://cheyuan1115.github.io/orangestudio/assets/cinime/ipad_01.jpg" />
   <style>
+    :root {
+      --bg: #14161b;
+      --surface: #1c1f26;
+      --surface-2: #242833;
+      --border: rgba(255, 138, 31, 0.22);
+      --text: #eef1f6;
+      --muted: #a6b0bf;
+      --orange: #ff8a1f;
+      --orange-deep: #e85d04;
+      --green: #34d399;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #16181d;
-      color: #e9ecf1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Hero */
     header {
-      width: 100%;
-      padding: 36px 24px 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 138, 31, 0.16), transparent 62%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 20px 40px;
       text-align: center;
-      border-bottom: 1px solid rgba(232,114,76,0.2);
     }
-    .logo { font-size: 40px; margin-bottom: 8px; }
-    h1 { font-size: 24px; font-weight: 800; color: #E8724C; letter-spacing: 1px; margin-bottom: 4px; }
-    .sub { font-size: 14px; color: #aeb6c2; margin-top: 6px; }
-    .back { display: inline-block; margin-top: 12px; font-size: 13px; color: #E8724C; text-decoration: none; }
-    main { width: 100%; max-width: 680px; padding: 40px 24px 60px; }
-    .block {
-      background: #1d2026;
-      border: 1px solid rgba(232,114,76,0.2);
-      border-radius: 16px;
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+    .app-icon {
+      width: 96px; height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(232, 93, 4, 0.35);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    h1 span { color: var(--orange); }
+    .tagline {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #ff9a2e, #e85d04);
+      color: #fff; font-weight: 700; font-size: 15px;
+      padding: 12px 24px; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(232, 93, 4, 0.35);
+    }
+    .btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text); font-weight: 600; font-size: 14px;
+      padding: 12px 20px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .btn-ghost:hover { text-decoration: none; background: rgba(255, 255, 255, 0.10); }
+    .nav-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      font-size: 13px;
+    }
+    .nav-pills a {
+      color: var(--muted); padding: 4px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .nav-pills a:hover { color: var(--orange); text-decoration: none; }
+
+    /* Main */
+    main { max-width: 820px; margin: 0 auto; padding: 36px 20px 72px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 28px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
-    h2 { font-size: 15px; font-weight: 700; color: #E8724C; margin: 20px 0 8px; }
-    h2:first-of-type { margin-top: 0; }
-    p, li { font-size: 14px; color: #aeb6c2; line-height: 1.8; }
-    ul { padding-left: 20px; }
-    a { color: #E8724C; }
-    strong { color: #e9ecf1; }
-    footer { width: 100%; text-align: center; padding: 24px; font-size: 12px; color: #6b7480; border-top: 1px solid rgba(232,114,76,0.1); }
+    .card h2 {
+      font-size: 20px; font-weight: 800; color: var(--text);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .card h2 .tag {
+      font-size: 12px; font-weight: 700; color: var(--orange);
+      background: rgba(255, 138, 31, 0.14);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .card p { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+    .card p:last-child { margin-bottom: 0; }
+    strong { color: var(--text); }
+
+    figure { margin: 20px 0 6px; }
+    figure img {
+      width: 100%; height: auto; display: block;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    figcaption {
+      text-align: center; font-size: 13px; color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Callout */
+    .callout {
+      background: rgba(255, 138, 31, 0.10);
+      border-left: 4px solid var(--orange);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* Steps */
+    .steps { display: flex; flex-direction: column; gap: 18px; margin-top: 12px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--orange); color: #fff; font-weight: 800; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-body h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .step-body p { font-size: 14px; color: var(--muted); margin-bottom: 0; }
+
+    /* Shortcut table */
+    .shortcut-grid {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px;
+    }
+    .shortcut-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      background: var(--surface-2); padding: 12px 16px; border-radius: 12px;
+    }
+    kbd {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 13px; font-weight: 700; color: var(--orange);
+      background: rgba(255, 138, 31, 0.14);
+      border: 1px solid rgba(255, 138, 31, 0.3);
+      padding: 4px 10px; border-radius: 8px;
+      white-space: nowrap;
+    }
+    .shortcut-row span { font-size: 14px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-item { border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 16px; margin-top: 16px; }
+    .faq-item:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+    .faq-item h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .faq-item p { font-size: 14px; color: var(--muted); margin-bottom: 0; }
+
+    /* Pricing pills */
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+    .price-box {
+      background: var(--surface-2); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 18px;
+    }
+    .price-box.highlight { border-color: var(--orange); background: rgba(255, 138, 31, 0.08); }
+    .price-box .p-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .price-box .p-val { font-size: 24px; font-weight: 800; color: var(--orange); margin: 6px 0; }
+    .price-box .p-sub { font-size: 13px; color: var(--muted); }
+
+    footer {
+      text-align: center; padding: 28px 20px; font-size: 13px; color: #6f7887;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    footer a { color: var(--muted); margin: 0 8px; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo">字</div>
-    <h1>橘子輸入法 · CinIME</h1>
-    <div class="sub">技術支援與常見問題 · Support</div>
-    <a class="back" href="index.html">← Orange Studio</a>
-  </header>
-
-  <main>
-    <div class="block">
-      <h2>聯絡我們 · Contact</h2>
-      <p>有任何問題或建議，歡迎直接來信：<br />
-        <a href="mailto:cheyuan1115@gmail.com">cheyuan1115@gmail.com</a></p>
-      <p>For any question or bug report, email us at the address above. We reply in Chinese or English.</p>
-
-      <h2>這是什麼</h2>
-      <p>iOS 不把實體鍵盤的按鍵事件交給第三方輸入法，所以系統級的字根輸入法配不上外接鍵盤 ——
-        裝了也打不出字。橘子輸入法改走另一條路：它是 Safari 的延伸功能，在網頁的輸入框裡自己接字根、
-        自己組字，選定之後才把字送進去。</p>
-
-      <h2>安裝之後怎麼開始</h2>
-      <ul>
-        <li>「設定 → App → Safari → 延伸功能」打開「橘子輸入法」，並把網站權限設成「允許」。
-          （舊版 iOS 叫「擴充功能」。）</li>
-        <li>在 Safari 開任一個有輸入框的網頁，點網址列旁的橘色圖示，選內建的「正體倉頡」或「行列 30」，
-          或用「匯入自己的字根檔」載入 .cin 或 Rime 的 .dict.yaml。</li>
-        <li>游標進到輸入框時，畫面角落會出現「英 / 字」，點它切換。</li>
-      </ul>
-
-      <h2>常見問題</h2>
-
-      <p><strong>打字根卻跑出注音或拼音？</strong><br />
-        鍵盤要留在 English (ABC)。切到系統的中文輸入法時，實體按鍵會先被系統接走，
-        延伸功能收不到字根。用 Ctrl+Space 可以切換鍵盤。</p>
-
-      <p><strong>在哪些地方可以用？</strong><br />
-        只在 Safari 的網頁輸入框裡。網址列、其他 app，以及 Google 文件、Figma 這類自己用 canvas
-        畫游標的編輯器都不適用。</p>
-
-      <p><strong>可以用自己的字根表嗎？</strong><br />
-        可以。支援 .cin（<code>%chardef</code> 格式）、Rime 的 .dict.yaml，以及「字根<span>&#9;</span>候選字」的純文字表。
-        字根表只存在你的裝置上，不會上傳。</p>
-
-      <p><strong>試用與購買</strong><br />
-        首次訂閱有 3 天免費試用，試用期內取消不收費。也可以選擇一次付清的永久解鎖。
-        訂閱的取消在「設定 → Apple 帳號 → 訂閱項目」。</p>
-
-      <p><strong>換裝置之後要重買嗎？</strong><br />
-        不用。用同一個 Apple 帳號登入，在 app 裡點「還原購買項目」即可。</p>
-
-      <h2>內建字根表的授權</h2>
-      <ul>
-        <li>正體倉頡 —— 資料來自全字庫（cns11643.gov.tw），政府資料開放授權條款。</li>
-        <li>行列 30 —— 由發明人廖明德／行列科技公開免費釋出，使用無需另行授權或支付權利金。</li>
-      </ul>
-
-      <h2>條款與政策</h2>
-      <p><a href="cinime-privacy.html">隱私權政策 · Privacy Policy</a><br />
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">使用條款 · Terms of Use (EULA)</a></p>
+<header>
+  <div class="hero-inner">
+    <img class="app-icon" src="assets/cinime/icon.png" alt="橘子輸入法 App Icon" />
+    <h1>橘子輸入法 · <span>CinIME</span></h1>
+    <p class="tagline">
+      iPad / iPhone 接上外接實體鍵盤（藍牙、USB-C、原廠巧控鍵盤皆支援），<br />
+      匯入你自己的 <strong>.cin / Rime 字根表</strong>，用回最習慣的中文輸入手感。
+    </p>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://apps.apple.com/app/id6848938541" target="_blank" rel="noopener">
+        下載 橘子輸入法（App Store）
+      </a>
+      <a class="btn-ghost" href="#setup">快速上手教學</a>
     </div>
-  </main>
+    <nav class="nav-pills">
+      <a href="#why">為什麼做這個 App</a>
+      <a href="#setup">三步驟設定</a>
+      <a href="#splitview">LINE / 備忘錄用法</a>
+      <a href="#shortcuts">實體鍵盤快捷鍵</a>
+      <a href="#faq">常見問題與支援</a>
+    </nav>
+  </div>
+</header>
 
-  <footer>Orange Studio · 橘子輸入法 CinIME</footer>
+<main>
+  <!-- 1. Why -->
+  <section id="why" class="card">
+    <h2><span class="tag">痛點解法</span> 為什麼 iPad 接了實體鍵盤卻打不了自己的字根？</h2>
+    <p>
+      很多習慣打倉頡、行列、大易、自訂字根表的使用者，買了 iPad 與藍牙／USB-C／巧控鍵盤後才發現：
+      <strong>iOS / iPadOS 不會把實體鍵盤的按鍵事件交給第三方系統鍵盤</strong>，就算裝了第三方鍵盤 App，接上實體鍵盤一樣打不出字，被迫退回注音。
+    </p>
+    <p>
+      <strong>橘子輸入法</strong>換一條合法且順手的路：
+      在 <strong>Safari 網頁輸入框</strong>裡以「延伸功能」原地接字根、原地組字；而在 <strong>LINE、備忘錄等原生 App</strong>，則透過 App 內建的 <strong>「打字區」搭配 iPad 分割畫面</strong>，打完按 Enter 自動複製並清空，直接貼上送出。
+    </p>
+    <figure>
+      <img src="assets/cinime/ipad_01.jpg" alt="在 Safari 網頁輸入框用實體鍵盤打字根" loading="lazy" />
+      <figcaption>在 Safari 網頁裡（Gmail、Notion、ChatGPT、Google 等）直接原地組字、空白鍵上屏</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2. 3-Step Setup -->
+  <section id="setup" class="card">
+    <h2><span class="tag">30 秒完成</span> 三步驟快速上手</h2>
+    <div class="callout">
+      <strong>重要提醒：這不是系統鍵盤！</strong><br />
+      安裝完成後<strong>不用去「設定 → 一般 → 鍵盤」找</strong>（那裡不會出現），請照下面三個步驟在 Safari 延伸功能開啟即可。
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>開啟 Safari 延伸功能</h3>
+          <p>前往 iOS / iPadOS 的<strong>「設定 → App → Safari → 延伸功能 → 橘子輸入法」</strong>，把開關打開，並將網站權限設為<strong>「允許」</strong>。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>套用內建表，或匯入自己的 .cin / Rime 字根檔</h3>
+          <p>打開 Safari 任一網頁，點網址列旁的<strong>延伸功能選單（拼圖／頁面設定圖示）→「橘子輸入法」</strong>。內建<strong>正體倉頡（57,634 組）</strong>與<strong>行列 30（87,352 組）</strong>點一下就能用；你也可以點「匯入自己的字根檔」，從 iPad「檔案」匯入你合法擁有的 <code>.cin</code>（<code>%chardef</code>）、Rime <code>.dict.yaml</code> 或純文字 Tab 表。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>保持鍵盤在 English (ABC)，開始盲打！</h3>
+          <p>游標點進任何網頁輸入框時，右下角會出現<strong>「英 / 字」</strong>按鈕。點它或<strong>單按一下 Shift</strong> 就能秒切中英，開始用實體鍵盤打中文！</p>
+        </div>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/cinime/ipad_03.jpg" alt="內建正體倉頡、行列 30 與自訂 .cin 字根表匯入" loading="lazy" />
+      <figcaption>內建兩套完整字根表，同時支援匯入個人習慣的 .cin / Rime .dict.yaml 檔案</figcaption>
+    </figure>
+  </section>
+
+  <!-- 3. Split View for LINE / Notes -->
+  <section id="splitview" class="card">
+    <h2><span class="tag">LINE / 備忘錄密技</span> 用 iPad 分割畫面 +「打字區」全鍵盤回覆</h2>
+    <p>
+      想在 <strong>LINE、備忘錄、Slack、Pages</strong> 等原生 App 用實體鍵盤打字根？打開橘子輸入法 App 的<strong>「打字區」</strong>分頁，搭配 iPad 的 <strong>Split View（分割顯示）</strong> 或 <strong>Slide Over（滑動置前）</strong> 就能無縫輸入：
+    </p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>開啟 Split View 分割畫面</h3>
+          <p>先打開 LINE → 點螢幕最上方中間的<strong>「⋯」</strong>→ 選<strong>「分割顯示」</strong>→ 點開<strong>「橘子輸入法」</strong>並切到「打字區」（也可拉動中間分隔線調整寬度，或改選「滑動置前」浮在 LINE 上方）。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>打完按 Enter 自動複製並清空</h3>
+          <p>「打字區」上方工具列預設開啟<strong>「Enter 複製」</strong>：打完一句直接按 <strong>Enter</strong>，文字會自動複製到剪貼簿並立刻清空（方便下一句直接打；需要換行時按 <strong>Shift + Enter</strong>）。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>切回 LINE 按 ⌘ + V 貼上送出</h3>
+          <p>如果是全螢幕雙開，甚至只要 <strong>⌘ + Tab</strong> 切到橘子輸入法（自動對焦輸入框，免點螢幕）→ 打完按 <strong>Enter</strong> → <strong>⌘ + Tab</strong> 回 LINE → <strong>⌘ + V</strong> 貼上，手完全不用離開鍵盤！</p>
+        </div>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/cinime/ipad_02.jpg" alt="iPad 分割畫面左邊 LINE 右邊橘子輸入法打字區" loading="lazy" />
+      <figcaption>左邊 LINE、右邊橘子輸入法「打字區」，打完按 Enter 自動複製並清空，⌘+V 秒貼上</figcaption>
+    </figure>
+  </section>
+
+  <!-- 4. Shortcuts -->
+  <section id="shortcuts" class="card">
+    <h2><span class="tag">效率必看</span> 實體鍵盤快捷鍵速查表</h2>
+    <div class="shortcut-grid">
+      <div class="shortcut-row"><kbd>單按一下 Shift</kbd><span>快速切換 <strong>中 / 英</strong>（若當下有待選字會先自動上屏第一個字）</span></div>
+      <div class="shortcut-row"><kbd>按著 Shift + 鍵</kbd><span>中文模式下直接輸入<strong>大寫英文</strong>（如 LINE、URL）或上檔符號（! @ ?）</span></div>
+      <div class="shortcut-row"><kbd>空白鍵 / 1–0</kbd><span>選第一個候選字 / 選指定順序的候選字（行列數字字根會自動判斷接碼或選字）</span></div>
+      <div class="shortcut-row"><kbd>- / =</kbd><span>候選字清單上一頁 / 下一頁</span></div>
+      <div class="shortcut-row"><kbd>⌫ / Esc / ⏎</kbd><span>刪一個字根 / 取消組字 / 原樣送出已輸入的字根</span></div>
+      <div class="shortcut-row"><kbd>Ctrl + Shift + Space</kbd><span>備用切換中英快捷鍵</span></div>
+      <div class="shortcut-row"><kbd>Enter / ⌘ + Shift + C</kbd><span>在「打字區」一鍵複製並清空（開啟 Enter 複製時，Shift + Enter 為換行）</span></div>
+    </div>
+  </section>
+
+  <!-- 5. Privacy & Pricing -->
+  <section class="card">
+    <h2><span class="tag">隱私與方案</span> 100% 離線運行，免費試用 3 天</h2>
+    <p>
+      字根表與打字內容完全留在你的裝置本機，<strong>不上傳、不同步、沒有帳號、沒有廣告、沒有追蹤</strong>，Safari 延伸功能內亦不含任何連網程式碼。
+    </p>
+    <div class="price-grid">
+      <div class="price-box highlight">
+        <div class="p-title">月訂閱（首 3 天免費試用）</div>
+        <div class="p-val">NT$30 <span style="font-size:14px; font-weight:600; color:var(--muted);">/ 月</span></div>
+        <div class="p-sub">試用期內隨時可取消不收費，支援 Apple 家人共享</div>
+      </div>
+      <div class="price-box">
+        <div class="p-title">永久買斷（一次付清）</div>
+        <div class="p-val">NT$320 <span style="font-size:14px; font-weight:600; color:var(--muted);">終身使用</span></div>
+        <div class="p-sub">不自動續訂，換裝置登入同個 Apple 帳號即可還原，支援家人共享</div>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/cinime/ipad_04.jpg" alt="100% 離線與隱私優先設計" loading="lazy" />
+      <figcaption>完全離線、零追蹤、支援 3 天免費試用與家人共享</figcaption>
+    </figure>
+  </section>
+
+  <!-- 6. FAQ & Support -->
+  <section id="faq" class="card">
+    <h2><span class="tag">FAQ</span> 常見問題與技術支援</h2>
+
+    <div class="faq-item">
+      <h3>Q1：為什麼打開網頁打字沒有反應？</h3>
+      <p>請先確認三件事：① iOS「設定 → App → Safari → 延伸功能 → 橘子輸入法」已開啟並設為「允許」；② 系統鍵盤停留在 <strong>English (ABC)</strong>（切到注音時系統會搶走按鍵）；③ 右下角圓鈕顯示為橘色「字」（若顯示「英」，點一下或單按 Shift 切換）。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Q2：為什麼 Google 文件或 Figma 裡沒辦法直接打？</h3>
+      <p>這類網頁編輯器使用 <code>&lt;canvas&gt;</code> 自繪游標而非標準網頁輸入框，延伸功能無法直接插字。這類情境一樣可以用橘子輸入法 App 的「打字區」搭配分割畫面打完按 Enter 複製貼上。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Q3：支援哪些字根表格式？</h3>
+      <p>支援標準 <code>.cin</code>（<code>%chardef begin / end</code>）、Rime 的 <code>.dict.yaml</code>，以及「字根 + Tab + 候選字」純文字檔（UTF-8 編碼）。內建的正體倉頡來自全字庫（Open Government Data License），行列 30 依行列科技公開免費授權收錄。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Q4：換新 iPad / iPhone 需要重買嗎？</h3>
+      <p>不需要！登入同一個 Apple 帳號，打開橘子輸入法 App 點一下「還原購買項目」即可（也支援 Apple 家人共享）。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>聯絡我們 · Contact</h3>
+      <p>有任何問題、Bug 回報或功能建議，歡迎來信：<a href="mailto:cheyuan1115@gmail.com">cheyuan1115@gmail.com</a>（中英文皆可）。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="margin-bottom: 10px;">
+    <a href="index.html">Orange Studio 首頁</a> ·
+    <a href="cinime-privacy.html">隱私權政策</a> ·
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 標準使用條款</a>
+  </div>
+  © 2026 Orange Studio · Eric Chen
+</footer>
 
 </body>
 </html>
