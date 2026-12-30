@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetCall · 把閒置 iPad / 舊 iPhone 變成 AI 寵物監控雙向視訊機</title>
+  <meta name="description" content="PetCall 讓你的閒置 iPad 或舊 iPhone 立刻變身為 AI 寵物監控與遠端自動亮屏雙向視訊機！支援本機 Apple Vision 貓狗辨識、QR Code 一掃配對、多裝置切換與鎖定畫面照片推播。" />
+  <style>
+    :root {
+      --bg: #14161b;
+      --surface: #1c1f26;
+      --surface-2: #242833;
+      --border: rgba(22, 163, 74, 0.28);
+      --text: #eef1f6;
+      --muted: #a6b0bf;
+      --green: #22c55e;
+      --teal: #0d9488;
+      --orange: #fb923c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: radial-gradient(circle at 50% 0%, rgba(22, 163, 74, 0.20), transparent 62%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 20px 40px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+    .app-icon {
+      width: 96px; height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(13, 148, 136, 0.35);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    h1 span { color: var(--green); }
+    .tagline {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+    .cta-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      margin-bottom: 22px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #16a34a, #0d9488);
+      color: #fff; font-weight: 700; font-size: 15px;
+      padding: 12px 24px; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(13, 148, 136, 0.35);
+    }
+    .btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text); font-weight: 600; font-size: 14px;
+      padding: 12px 20px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .btn-ghost:hover { text-decoration: none; background: rgba(255, 255, 255, 0.10); }
+
+    main { max-width: 820px; margin: 0 auto; padding: 36px 20px 72px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      font-size: 20px; font-weight: 800; color: var(--text);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .card h2 .tag {
+      font-size: 12px; font-weight: 700; color: var(--green);
+      background: rgba(34, 197, 94, 0.14);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .card p { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+    .card p:last-child { margin-bottom: 0; }
+    strong { color: var(--text); }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .feature-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .feature-box h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .feature-box p { font-size: 13px; color: var(--muted); margin-bottom: 0; }
+
+    .steps { display: flex; flex-direction: column; gap: 16px; margin-top: 12px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--green); color: #fff; font-weight: 800; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-body h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .step-body p { font-size: 14px; color: var(--muted); margin-bottom: 0; }
+
+    .faq-item { border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 16px; margin-top: 16px; }
+    .faq-item:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+    .faq-item h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .faq-item p { font-size: 14px; color: var(--muted); margin-bottom: 0; }
+
+    footer {
+      text-align: center; padding: 28px 20px; font-size: 13px; color: #6f7887;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    footer a { color: var(--muted); margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hero-inner">
+    <img class="app-icon" src="assets/petcall/icon.png" alt="PetCall App Icon" />
+    <h1><span>PetCall</span> · 寵物 AI 雙向視訊機</h1>
+    <p class="tagline">
+      把家裡的閒置 iPad 或舊 iPhone 變成全自動 <strong>AI 貓狗監控 ＋ 遠端亮屏雙向視訊機</strong>。<br />
+      免註冊帳號、QR Code 一掃即連、鎖定畫面直接看毛孩照片。
+    </p>
+    <div class="cta-row">
+      <a class="btn-primary" href="#setup">三步驟快速配對</a>
+      <a class="btn-ghost" href="petcall-privacy.html">隱私權政策</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2><span class="tag">核心功能</span> 一套 App 同時支援主人端與寵物端</h2>
+    <div class="feature-grid">
+      <div class="feature-box">
+        <h3>🐾 本機 AI 貓狗辨識</h3>
+        <p>採用 Apple Vision 本機推論引擎，只在偵測到貓咪或狗狗時發送通知，過濾光影與窗簾晃動誤報。</p>
+      </div>
+      <div class="feature-box">
+        <h3>📸 鎖定畫面照片推播</h3>
+        <p>偵測到毛孩出現立刻推播到你的 iPhone，免解鎖就能直接展開現場照片，點一下馬上連線。</p>
+      </div>
+      <div class="feature-box">
+        <h3>📹 遠端自動亮屏雙向視訊</h3>
+        <p>平常全黑低耗電待機不打擾毛孩休息；主人撥通時寵物端自動亮屏接通，掛斷後自動回到全黑監控。</p>
+      </div>
+      <div class="feature-box">
+        <h3>📱 多台裝置一鍵切換</h3>
+        <p>客廳、飼料機、貓跳台可各自擺放一台寵物端，主人端一鍵切換檢視快照與發起視訊。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup" class="card">
+    <h2><span class="tag">30 秒完成</span> 三步驟開始使用</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>在閒置 iPad / 舊 iPhone 開啟「寵物端」</h3>
+          <p>下載 PetCall 後選擇「寵物端」，系統會自動產生專屬的 8 碼隨機配對碼與 QR Code。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>用隨身 iPhone 開啟「主人端」掃碼配對</h3>
+          <p>點選掃描 QR Code 對準寵物端畫面，自動帶入裝置名稱並完成推播註冊，完全不需註冊帳號。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>點擊「進入全黑省電監控」安心出門</h3>
+          <p>將寵物端插上電源、對準毛孩常待的區域並開啟全黑省電模式。偵測到毛孩就會立刻通知你！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="card">
+    <h2><span class="tag">FAQ</span> 常見問題與技術支援</h2>
+
+    <div class="faq-item">
+      <h3>Q1：寵物端放在家裡需要一直開著螢幕嗎？會不會很耗電？</h3>
+      <p>點選「進入全黑省電監控」後，畫面會切換為純黑並將螢幕亮度降至最低，大幅降低耗電與發熱，同時保持前景 AI 偵測與即時喚醒。建議外出長時間使用時插上電源線。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Q2：需要設定路由器 Port Forwarding 或 VPN 嗎？</h3>
+      <p>完全不需要！只要兩台裝置都能連上網際網路（Wi-Fi 或 4G/5G），即可透過加密雲端中繼隨時連線與視訊。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Q3：可以隨時更換配對碼嗎？</h3>
+      <p>可以！在寵物端點擊「換新碼」即可重新產生全新 8 碼隨機配對碼，舊配對碼會立即失效，確保居家隱私安全。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>聯絡我們 · Support</h3>
+      <p>有任何使用問題、建議或 Bug 回報，歡迎來信：<a href="mailto:orangestudiogo@gmail.com">orangestudiogo@gmail.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="margin-bottom: 10px;">
+    <a href="index.html">Orange Studio 首頁</a> ·
+    <a href="petcall-privacy.html">隱私權政策</a>
+  </div>
+  © 2026 Orange Studio · Eric Chen
+</footer>
+
+</body>
+</html>

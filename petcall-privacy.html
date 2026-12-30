@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隱私權政策 · PetCall</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Segoe UI", sans-serif;
+      background: #14161b;
+      color: #e9ecf1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      width: 100%;
+      padding: 36px 24px 24px;
+      text-align: center;
+      border-bottom: 1px solid rgba(22, 163, 74, 0.25);
+    }
+    .logo { font-size: 40px; margin-bottom: 8px; }
+    h1 { font-size: 24px; font-weight: 800; color: #34d399; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .sub { font-size: 14px; color: #aeb6c2; margin-top: 6px; }
+    .back { display: inline-block; margin-top: 12px; font-size: 13px; color: #fb923c; text-decoration: none; }
+    main { width: 100%; max-width: 680px; padding: 40px 24px 60px; }
+    .block {
+      background: #1c1f26;
+      border: 1px solid rgba(22, 163, 74, 0.22);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 15px; font-weight: 700; color: #34d399; margin: 20px 0 8px; }
+    h2:first-of-type { margin-top: 0; }
+    p, li { font-size: 14px; color: #aeb6c2; line-height: 1.8; }
+    ul { padding-left: 20px; }
+    a { color: #fb923c; }
+    strong { color: #e9ecf1; }
+    footer { width: 100%; text-align: center; padding: 24px; font-size: 12px; color: #6b7480; border-top: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🐾</div>
+    <h1>PetCall · 隱私權政策</h1>
+    <div class="sub">Privacy Policy</div>
+    <a class="back" href="petcall.html">← 返回 PetCall 支援頁</a>
+  </header>
+
+  <main>
+    <div class="block">
+      <h2>一句話摘要</h2>
+      <p>PetCall 不需要註冊帳號、不含廣告、不含第三方分析追蹤。AI 貓狗辨識完全在您的裝置本機執行，雲端僅用於傳遞即時指令、推播通知與單張最新快照覆寫。</p>
+
+      <h2>1. 我們如何處理相機與麥克風</h2>
+      <ul>
+        <li><strong>本機 AI 寵物偵測</strong>：寵物端使用 Apple 原生 Vision 框架在裝置本機分析畫面是否出現貓或狗，辨識過程不會將連續影像上傳至雲端。</li>
+        <li><strong>雙向視訊通話</strong>：當主人端主動發起視訊時，雙方透過加密的 WebRTC 連線進行即時影音通話，我們不會錄製或保存任何通話影音內容。</li>
+      </ul>
+
+      <h2>2. 雲端中繼與快照暫存</h2>
+      <p>為提供遠端喚醒與即時通知功能，PetCall 使用專屬隨機配對碼透過加密 HTTPS / WebSocket 連線至雲端中繼服務：</p>
+      <ul>
+        <li><strong>最新快照</strong>：僅保留最新 1 張現場快照（新快照會直接覆寫舊快照），供主人端檢視與鎖定畫面推播預覽使用，不會建立歷史相簿或長期歸檔。</li>
+        <li><strong>裝置狀態</strong>：僅暫存電量、充電狀態與監控開關等必要狀態資訊。</li>
+        <li><strong>配對控制權</strong>：您隨時可在寵物端一鍵重新產生新的隨機配對碼，立即中斷舊配對碼的連線。</li>
+      </ul>
+
+      <h2>3. 推播通知（Apple APNs）</h2>
+      <p>當您允許通知權限時，主人端會將 Apple 發放的裝置推播權杖（APNs Device Token）註冊至您配對的房間，僅用於在偵測到毛孩時發送原生通知，不會用於行銷或跨 App 追蹤。</p>
+
+      <h2>4. 我們不收集的資料</h2>
+      <p>本 App 不收集姓名、電子郵件、電話號碼、精確位置、通訊錄、廣告識別碼（IDFA），也不與任何第三方資料仲介共享資料。</p>
+
+      <h2>5. 兒童隱私</h2>
+      <p>本 App 不針對 13 歲以下兒童設計，亦不主動收集兒童個人資料。</p>
+
+      <h2>6. 政策更新與聯絡方式</h2>
+      <p>若本隱私權政策有更新，將直接公佈於本頁面並更新修訂日期。如有任何隱私相關問題，請聯絡：<a href="mailto:orangestudiogo@gmail.com">orangestudiogo@gmail.com</a></p>
+
+      <p style="margin-top:24px">最後更新：2026 年 12 月 30 日</p>
+    </div>
+  </main>
+
+  <footer>Orange Studio · PetCall</footer>
+
+</body>
+</html>
